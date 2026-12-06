@@ -109,7 +109,7 @@ module "github_actions_identity" {
   name                = "id-${local.name_prefix}-github-actions"
   resource_group_name = module.resource_group.name
   location            = var.azure_region
-  github_repository   = var.github_repository
+  github_oidc_subject = var.github_oidc_subject
   acr_id              = module.container_registry.id
   tags                = local.common_tags
 }

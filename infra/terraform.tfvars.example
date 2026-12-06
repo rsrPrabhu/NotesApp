@@ -1,5 +1,5 @@
 subscription_id = "replace-with-your-azure-subscription-id"
-github_repository = "rsrPrabhu/NotesApp"
+github_oidc_subject = "repo:rsrPrabhu@18503439/NotesApp@1482858008:ref:refs/heads/main"
 
 project_name = "notes"
 environment  = "dev"

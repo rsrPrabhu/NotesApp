@@ -13,8 +13,8 @@ variable "location" {
   type        = string
 }
 
-variable "github_repository" {
-  description = "GitHub repository allowed to authenticate through OIDC."
+variable "github_oidc_subject" {
+  description = "Exact immutable GitHub Actions OIDC subject allowed to authenticate."
   type        = string
 }
 

@@ -3,10 +3,10 @@ variable "subscription_id" {
   type        = string
 }
 
-variable "github_repository" {
-  description = "GitHub repository allowed to authenticate through the GitHub Actions OIDC federation."
+variable "github_oidc_subject" {
+  description = "Exact immutable OIDC subject emitted by GitHub Actions for the trusted main branch."
   type        = string
-  default     = "rsrPrabhu/NotesApp"
+  default     = "repo:rsrPrabhu@18503439/NotesApp@1482858008:ref:refs/heads/main"
 }
 
 variable "project_name" {
