@@ -1,6 +1,12 @@
 name: Push Notes Image to ACR
 
 on:
+  push:
+    branches:
+      - main
+    # The workflow's own GitOps tag commit must not start another build.
+    paths-ignore:
+      - gitops/clusters/dev/notes-app-helmrelease.yaml
   workflow_dispatch:
 
 permissions:
