@@ -25,7 +25,7 @@ spec:
   values:
     image:
       repository: acrnotesdevkzht1x.azurecr.io/notes-app
-      tag: v2
+      tag: b6e945303679b55a4c713ad330b8716e292d1075
       pullPolicy: IfNotPresent
     service:
       type: LoadBalancer
