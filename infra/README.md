@@ -20,14 +20,15 @@ infra/
     ├── managed-identity/       User-assigned managed identity module
     ├── key-vault/              Key Vault module
     ├── storage/                Azure Storage Account module
-    └── aks/                    Azure Kubernetes Service module
+    ├── aks/                    Azure Kubernetes Service module
+    └── github-actions-identity/ GitHub OIDC + ACR push module
 ```
 
 ## Local learning commands
 
 ```bash
 cd infra
-terraform init
+terraform init -backend-config=backend.hcl
 terraform fmt -recursive
 terraform validate
 ```
@@ -41,7 +42,7 @@ When an Azure subscription is available, copy the example values and authenticat
 ```bash
 cp terraform.tfvars.example terraform.tfvars
 az login
-terraform plan
+terraform plan -var="subscription_id=$(az account show --query id --output tsv)"
 ```
 
 Review the plan carefully before running `terraform apply`.

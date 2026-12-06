@@ -1,12 +1,12 @@
 resource "azurerm_kubernetes_cluster" "this" {
-  name                      = var.name
-  location                  = var.location
-  resource_group_name       = var.resource_group_name
-  dns_prefix                = var.dns_prefix
-  sku_tier                  = "Free"
+  name                              = var.name
+  location                          = var.location
+  resource_group_name               = var.resource_group_name
+  dns_prefix                        = var.dns_prefix
+  sku_tier                          = "Free"
   role_based_access_control_enabled = true
-  oidc_issuer_enabled       = true
-  workload_identity_enabled = true
+  oidc_issuer_enabled               = true
+  workload_identity_enabled         = true
 
   default_node_pool {
     name            = "system"
@@ -14,6 +14,12 @@ resource "azurerm_kubernetes_cluster" "this" {
     vm_size         = var.vm_size
     vnet_subnet_id  = var.subnet_id
     os_disk_size_gb = 64
+
+    upgrade_settings {
+      max_surge                     = "10%"
+      drain_timeout_in_minutes      = 0
+      node_soak_duration_in_minutes = 0
+    }
   }
 
   identity {

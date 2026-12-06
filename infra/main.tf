@@ -102,3 +102,14 @@ module "aks" {
   vm_size             = var.aks_vm_size
   tags                = local.common_tags
 }
+
+module "github_actions_identity" {
+  source = "./modules/github-actions-identity"
+
+  name                = "id-${local.name_prefix}-github-actions"
+  resource_group_name = module.resource_group.name
+  location            = var.azure_region
+  github_repository   = var.github_repository
+  acr_id              = module.container_registry.id
+  tags                = local.common_tags
+}

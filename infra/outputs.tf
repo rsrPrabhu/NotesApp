@@ -47,3 +47,8 @@ output "aks_oidc_issuer_url" {
   description = "OIDC issuer URL used for Azure workload identity federation."
   value       = module.aks.oidc_issuer_url
 }
+
+output "github_actions_client_id" {
+  description = "Client ID of the GitHub Actions Azure identity. Store this as a GitHub Actions secret."
+  value       = module.github_actions_identity.client_id
+}

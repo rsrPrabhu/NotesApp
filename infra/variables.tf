@@ -1,3 +1,14 @@
+variable "subscription_id" {
+  description = "Azure subscription ID used for the Notes infrastructure."
+  type        = string
+}
+
+variable "github_repository" {
+  description = "GitHub repository allowed to authenticate through the GitHub Actions OIDC federation."
+  type        = string
+  default     = "rsrPrabhu/NotesApp"
+}
+
 variable "project_name" {
   description = "Short lowercase name used to identify project resources."
   type        = string
@@ -52,5 +63,5 @@ variable "aks_node_count" {
 variable "aks_vm_size" {
   description = "Azure VM size used by the AKS system node pool."
   type        = string
-  default     = "Standard_D2s_v5"
+  default     = "Standard_D2as_v7"
 }

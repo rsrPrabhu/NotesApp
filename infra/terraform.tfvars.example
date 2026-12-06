@@ -1,3 +1,6 @@
+subscription_id = "replace-with-your-azure-subscription-id"
+github_repository = "rsrPrabhu/NotesApp"
+
 project_name = "notes"
 environment  = "dev"
 azure_region = "canadacentral"
@@ -13,4 +16,4 @@ aks_subnet_address_prefixes            = ["10.20.1.0/24"]
 private_endpoint_subnet_address_prefixes = ["10.20.2.0/24"]
 
 aks_node_count = 1
-aks_vm_size    = "Standard_D2s_v5"
+aks_vm_size    = "Standard_D2as_v7"

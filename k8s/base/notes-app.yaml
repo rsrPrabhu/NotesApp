@@ -23,7 +23,7 @@ spec:
       containers:
         - name: notes-app
           image: notes-app:latest
-          imagePullPolicy: Never
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3001
               name: http
