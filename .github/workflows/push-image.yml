@@ -4,7 +4,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  # Needed to commit the newly built image SHA to the GitOps definition.
+  contents: write
   id-token: write
 
 env:
@@ -33,3 +34,22 @@ jobs:
           docker buildx build --platform linux/amd64 --push \
             --tag "$ACR_LOGIN_SERVER/notes-app:${{ github.sha }}" \
             .
+
+      - name: Update the GitOps image tag
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          sed -i "s|      tag: .*|      tag: ${IMAGE_TAG}|" \
+            gitops/clusters/dev/notes-app-helmrelease.yaml
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gitops/clusters/dev/notes-app-helmrelease.yaml
+
+          if git diff --cached --quiet; then
+            echo "GitOps image tag is already ${IMAGE_TAG}; nothing to commit."
+            exit 0
+          fi
+
+          git commit -m "Deploy notes-app ${IMAGE_TAG}"
+          git push
